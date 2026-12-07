@@ -1,3 +1,184 @@
+<!-- Debeatzgh Slim Palmstore-Style Floating Banner -->
+<style>
+  #dbz-float-dock {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 640px;
+    height: 54px;
+    background: rgba(15, 18, 25, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px 0 12px;
+    z-index: 99999;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    box-sizing: border-box;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  #dbz-float-dock.dbz-hidden {
+    transform: translate(-50%, 100px);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .dbz-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .dbz-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #00e676, #00b0ff);
+    color: #0b0f17;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: -0.5px;
+  }
+
+  .dbz-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .dbz-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dbz-title {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dbz-badge {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #00e676;
+    background: rgba(0, 230, 118, 0.14);
+    border: 1px solid rgba(0, 230, 118, 0.35);
+    padding: 1px 5px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .dbz-sub {
+    color: #9ca3af;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dbz-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .dbz-oembed-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #00e676, #00c853);
+    color: #09110d;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(0, 230, 118, 0.3);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .dbz-oembed-btn:hover {
+    filter: brightness(1.08);
+    transform: scale(1.02);
+  }
+
+  .dbz-oembed-btn svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+  }
+
+  .dbz-close {
+    background: transparent;
+    border: none;
+    color: #6b7280;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+
+  .dbz-close:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  @media (max-width: 420px) {
+    .dbz-sub {
+      display: none;
+    }
+    .dbz-oembed-btn {
+      padding: 0 10px;
+      font-size: 11px;
+    }
+  }
+</style>
+
+<div id="dbz-float-dock" role="region" aria-label="Debeatzgh Premium Content">
+  <div class="dbz-left">
+    <div class="dbz-icon">DBZ</div>
+    <div class="dbz-meta">
+      <div class="dbz-title-row">
+        <span class="dbz-title">Premium pages</span>
+        <span class="dbz-badge">Build</span>
+      </div>
+      <span class="dbz-sub">AI Tools, Templates &amp; Digital Hub</span>
+    </div>
+  </div>
+
+  <div class="dbz-actions">
+    <!-- Replace href with your exact debeatzgh.io GitHub/Cloudflare Pages URL -->
+    <a class="dbz-oembed-btn" href="https://github.io" target="_blank" rel="noopener noreferrer" data-oembed="https://github.io">
+      <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></path></svg>
+      <span>Open Hub</span>
+    </a>
+    <button class="dbz-close" type="button" aria-label="Dismiss banner" onclick="document.getElementById('dbz-float-dock').classList.add('dbz-hidden')">&times;</button>
+  </div>
+</div>
+
 <!doctype html>
 <html lang="en">
 <head>
