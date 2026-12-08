@@ -422,5 +422,174 @@ document.getElementById("iframe-modal").addEventListener("click", (e) => {
   }
 });
 </script>
+<!doctype html>
+
+
+    <style>
+        :root {
+            --glass-bg: rgba(22, 27, 34, 0.9);
+            --glass-border: rgba(48, 54, 61, 0.8);
+            --accent-glow: #58a6ff;
+            --premium-gold: #d29922;
+        }
+
+        /* 1. The Sparkle/Heartbeat Animation */
+        #launch-sparkle {
+            position: fixed;
+            center: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 95px;
+            height: 80px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 9998;
+            display: none;
+            filter: blur(10px);
+        }
+
+        .heartbeat {
+            animation: heartbeat-anim 0.6s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat-anim {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+        }
+
+        /* 2. Modern Glass Banner */
+        #promo-banner {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(150%);
+            width: 90%;
+            max-width: 500px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 20px rgba(88, 166, 255, 0.2);
+            z-index: 9999;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        #promo-banner.active {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        #promo-banner p {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #ffffff;
+            line-height: 1.4;
+        }
+
+        #promo-banner .highlight {
+            color: var(--accent-glow);
+            font-weight: bold;
+        }
+
+        /* 3. Close & Floating Buttons */
+        .close-btn {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #f85149;
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        #floating-trigger {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-glow);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(88, 166, 255, 0.4);
+            z-index: 9997;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+    </style>
+
+
+
+    <div id="launch-sparkle" class="heartbeat"></div>
+
+    <div id="promo-banner" onclick="window.open('https://debeatzgh1.github.io/Home-/', '_blank')">
+        <button class="close-btn" onclick="closeBanner(event)">×</button>
+        <p>
+            Access your <span class="highlight">lifestyle</span>, productivity tools and ideas, 
+            everything you need online in <span class="highlight">one place</span>.
+        </p>
+    </div>
+
+    <div id="floating-trigger" onclick="showBannerSequence()">
+        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></path></svg>
+    </div>
+
+    <script>
+        const banner = document.getElementById('promo-banner');
+        const sparkle = document.getElementById('launch-sparkle');
+        const fab = document.getElementById('floating-trigger');
+        let autoLoop;
+
+        function showBannerSequence() {
+            // 1. Show sparkle first
+            sparkle.style.display = 'block';
+            fab.style.display = 'none';
+            
+            // 2. Hide sparkle and show banner after 800ms
+            setTimeout(() => {
+                sparkle.style.display = 'none';
+                banner.classList.add('active');
+            }, 800);
+        }
+
+        function closeBanner(event) {
+            event.stopPropagation(); // Prevents link from opening
+            banner.classList.remove('active');
+            fab.style.display = 'flex';
+            clearInterval(autoLoop); // Stops the 3-second auto loop once user closes it
+        }
+
+        // Auto-launch loop every 3 seconds if not already visible
+        function startLoop() {
+            autoLoop = setInterval(() => {
+                if (!banner.classList.contains('active') && fab.style.display !== 'flex') {
+                    showBannerSequence();
+                }
+            }, 3000);
+        }
+
+        // Start the process on page load
+        window.onload = startLoop;
+    </script>
+
 
 
