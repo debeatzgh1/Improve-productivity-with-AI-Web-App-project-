@@ -1,9 +1,4 @@
-<!doctype html>
 
-
-
-
-WidgetRack UI
 
 <!-- Basic styles + layout -->
 <style>
