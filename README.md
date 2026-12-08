@@ -250,7 +250,7 @@
   #launcher-btn {
     position: fixed;
     right: 12px;
-    top: 50%;
+    top: 40%;
     transform: translateY(-50%);
     background: #10b981;
     color: white;
